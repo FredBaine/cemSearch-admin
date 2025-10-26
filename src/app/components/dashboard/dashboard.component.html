@@ -1,0 +1,25 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>Cemetery Search Admin</h1>
+    <div class="user-info">
+      @if (authService.currentUser()) {
+        <span>Welcome, {{ authService.currentUser()?.displayName || authService.currentUser()?.email }}</span>
+        <button (click)="logout()" class="logout-button">Logout</button>
+      }
+    </div>
+  </header>
+
+  <main class="dashboard-content">
+    <h2>Dashboard</h2>
+    <p>Welcome to the cemetery search administration panel.</p>
+    
+    @if (authService.currentUser()) {
+      <div class="user-details">
+        <h3>User Details</h3>
+        <p><strong>Email:</strong> {{ authService.currentUser()?.email }}</p>
+        <p><strong>Display Name:</strong> {{ authService.currentUser()?.displayName || 'Not set' }}</p>
+        <p><strong>User ID:</strong> {{ authService.currentUser()?.uid }}</p>
+      </div>
+    }
+  </main>
+</div>
